@@ -367,7 +367,7 @@ body.is-revealed #site{opacity:1;visibility:visible}
 body:not(.is-revealed) #site *{animation-play-state:paused!important}
 
 /* Below-the-fold scenes skip layout/paint until near the viewport */
-#story,#timeline,#couple,#family,#ceremony,#reception,#venue,#gallery,#pending,#thankyou,#footer{
+#story,#timeline,#couple,#family,#ceremony,#reception,#venue,#moments,#gallery,#pending,#thankyou,#footer{
   content-visibility:auto;
   contain-intrinsic-size:auto 720px;
 }
@@ -719,10 +719,35 @@ body:not(.is-revealed) #site *{animation-play-state:paused!important}
   display:grid;gap:clamp(28px,6vw,44px);align-items:start;
   grid-template-columns:1fr;justify-items:center;
 }
+.couple-showcase{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(22px,4vw,32px);
+  max-width:460px;width:100%;margin-inline:auto;
+}
+.couple-photo{
+  margin:0;
+  width:100%;
+  max-width:min(400px,88vw);
+}
+.portrait-img--close{object-position:50% 10%}
+.couple-title{
+  font-family:var(--f-display);
+  font-weight:300;
+  font-size:clamp(32px,7.5vw,48px);
+  color:#FBF3E2;
+  line-height:1.15;
+  text-align:center;
+  letter-spacing:.02em;
+}
+.couple-title .couple-amp{
+  color:var(--gold-lt);
+  font-size:inherit;
+  margin-inline:4px;
+}
 .person{text-align:center;max-width:400px}
 .portrait{
   position:relative;width:clamp(180px,54vw,238px);aspect-ratio:3/4;margin:0 auto 26px;
-  border-radius:999px 999px 6px 6px;overflow:hidden;
+  border-radius:10px;overflow:hidden;
   background:
     repeating-linear-gradient(135deg,rgba(193,150,47,.08) 0 10px,transparent 10px 20px),
     linear-gradient(160deg,#3A2A1A,#20150D);
@@ -741,8 +766,37 @@ body:not(.is-revealed) #site *{animation-play-state:paused!important}
   border:1px solid rgba(231,201,122,.35);border-radius:50%;
 }
 .portrait-ring{
-  position:absolute;inset:7px;border-radius:999px 999px 4px 4px;
+  position:absolute;inset:7px;border-radius:6px;
   border:1px solid rgba(231,201,122,.35);pointer-events:none;
+}
+.portrait.couple-portrait{
+  width:100%;
+  aspect-ratio:4 / 5;
+  margin:0;
+  border-radius:8px;
+  border:0;
+  box-shadow:0 24px 56px -22px rgba(0,0,0,.78);
+}
+
+/* ---------- moments ---------- */
+.moments-showcase{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  margin-inline:auto;
+}
+.moments-photo{
+  margin:0;
+  width:100%;
+  max-width:min(440px,88vw);
+}
+.moments-img{
+  width:100%;
+  aspect-ratio:3 / 4;
+  object-fit:cover;
+  object-position:50% 60%;
+  border-radius:10px;
+  box-shadow:0 24px 56px -22px rgba(58,42,32,.35);
 }
 .person-role{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-lt);opacity:.85}
 .person-name{font-family:var(--f-display);font-weight:300;font-size:clamp(28px,7.4vw,42px);color:#FBF3E2;margin:8px 0 4px;line-height:1.15}
