@@ -232,9 +232,9 @@ img.section-bg{
   z-index:3;
   justify-self:center;
   align-self:end;
-  margin-bottom:clamp(10px, 18%, 36px);
+  margin-bottom:clamp(10px, 12%, 28px);
   opacity:0;
-  transition:opacity .6s ease .3s;
+  transition:opacity .6s ease .3s, transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
 }
 
 .scene--hero .section-overlay{
